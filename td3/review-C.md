@@ -52,10 +52,15 @@ Python script run from the repository root, and with `python td3/outcomes.py` an
 
 ## What was fixed
 
-To do by Pair C before the commit of 15:30, then recorded here with its commit hash:
+Pair C answered in commit `f66e214` (15:10), checked by us at 15:37:
 
-- write `td3/analysis.md` from items 7 to 9 of [oral-part2.md](oral-part2.md) (tipping point, interval,
-  decision read at the upper bound) and the limits of [oral-part3.md](oral-part3.md), with the two
-  sentences of finding 4;
-- drop the video and the 20-minute plan, or keep the oral notes only as preparation for the
-  five-to-seven-minute discussion.
+- finding 1: [analysis.md](analysis.md) now holds the tipping point (line 6b against line 1, E moves,
+  0.014749 USD, side of each line, our use case 13 560 times higher), the break-even against line 2
+  (0.00064 %), the Wilson table for 0 to 3 wrong of 20, the decision read at the upper bound (32.23 USD per
+  question for 6b against 60.21 USD for line 1 at its own upper bound) and seven limits. It is computed by
+  [analysis-calc.py](analysis-calc.py); we ran `python td3/analysis-calc.py` and every figure of
+  `analysis.md` is printed with the same value as in our table above;
+- finding 4: limits 1 and 2 of `analysis.md` now state that the questions are not independent and not
+  drawn from real traffic, and that the reference values exist only on this test bench;
+- finding 2: [oral-plan.md](oral-plan.md) was rewritten for an oral of six to seven minutes (commit
+  `8ea9943`).

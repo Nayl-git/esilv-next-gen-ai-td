@@ -56,7 +56,7 @@ def last_row(rows, model, case, withdrawn):
     if model == withdrawn:
         return None  # HTTP 404, no value, no token
     cand = [r for r in rows if (r["provider"], r["model_requested"]) == model and r["case_id"] == case]
-    return max(cand, key=lambda r: int(r["attempts"] or 0)) if cand else None
+    return max(cand, key=lambda r: (int(r["attempts"] or 0), r["date_utc"])) if cand else None
 
 
 def value_of(row):

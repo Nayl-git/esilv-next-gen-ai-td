@@ -42,3 +42,5 @@ Checks on the decision against the assignment:
 ## What was fixed
 
 Waiting for Pair B's answer. Proposed: finding 2, the tie-break by date in `last_row` of `outcomes.py`, then run `python td3/outcomes.py` and `python td3/outcomes.py --modified` again (the six lines must not change). Findings 3 and 4 are on Pair C's side; for finding 3, `analysis.md` is done (`f66e214`), `slide3-sources.md` remains. The fixes and their commit are recorded here.
+
+Answer of Pair B (Enki MILLET), 11/12/2026, 17:20: finding 2 accepted and fixed in `outcomes.py`, line 59, with the proposed tie-break (`key=lambda r: (int(r["attempts"] or 0), r["date_utc"])`), in the commit after `c94a07a`. `python td3/outcomes.py` and `python td3/outcomes.py --modified` were run again: their output is identical to the one before the fix, so no figure of `decision.md`, slide 3 or `modified-case.md` changes. Finding 4: the slides were opened in PowerPoint and exported to PDF by Pair B after the last edit of slide 3; the text fits in its box.

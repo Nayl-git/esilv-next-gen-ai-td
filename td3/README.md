@@ -20,9 +20,11 @@ Status: Step 1 (Pair A) computed. The four files of the day are copied here from
 | `outcomes.py` | B | done: outcomes and total cost per question of six lines (`python td3/outcomes.py`, `--modified` for Step 5); call costs equal to `configuration-table.csv` |
 | `decision.md` | B | done: use case, total cost per question, recommendation (line 6b) and its check |
 | `slides/` | B | done: `td3-slides.pptx` and `.pdf`, built by `python td3/slides/make_slides.py` (needs python-pptx) |
-| `analysis.md` | C | to do: analysis |
-| `review-A.md`, `review-B.md`, `review-C.md` | cross-review | to do |
-| `modified-case.md` | all | step 5, after the 15:30 commit |
+| `analysis.md`, `analysis-calc.py` | C | done: tipping point, Wilson intervals, limits (`python td3/analysis-calc.py`) |
+| `review-C.md` | B reviews C | done |
+| `review-A.md`, `review-B.md` | C reviews A, A reviews B | to do |
+| `modified-case.md` | A, B | step 5: new table, new decision, difference explained |
+| `modified-case-calc.py` | A, B | step 5: rebuilds `modified-case-table.csv` and `.md` (`python td3/modified-case-calc.py`), reusing `configuration-calc.py` with gpt-oss-120b refused (HTTP 404) |
 | `slide3-sources.md` | all | step 6: one line per figure of slide 3, with its evidence path |
 
 ## Hand calculation of one call
