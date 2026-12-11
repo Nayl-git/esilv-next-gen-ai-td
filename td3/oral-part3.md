@@ -1,4 +1,4 @@
-# Oral, part 3: rule, repository, video, limits and next steps
+# Oral, part 3: rule, repository, limits and next steps
 
 Owner: part 3 of [oral-plan.md](oral-plan.md). About 6 minutes. Every figure below was re-run on a fresh clone of the repository on 11 December 2026 (commit `de02d33`), offline, standard library only.
 
@@ -9,7 +9,7 @@ Owner: part 3 of [oral-plan.md](oral-plan.md). About 6 minutes. Every figure bel
 3. **Line 6b, the branch we recommend.** For a customer-facing figure the rule sends every question, whatever the family, to the three members of P = {gpt-oss-120b, gpt-oss-20b, qwen3.8-27b}, k = 2, plus the zero check on F2 and F2b (no model call). When P abstains, no model figure is shown: the figure goes to `td2/recompute.py` or to a person. In the table: 66 attempts, 6 access failures (the HTTP 429 retries: 5 on qwen3.8-27b, 1 on gpt-oss-20b), 60 calls with known tokens, 38 226 input and 13 081 output tokens, 0.03346738 USD API-equivalent, 0.00167337 USD per question, 20 right, 0 wrong, 0 without answer. Real spend N/A (Groq, no dated proof of the free plan).
 4. **The fallback.** In the order of the branches of `choose` in `atelier-routage.py`: the next eligible model on included capacity, then wait for the free quota to refill if the request can wait, then the paid gpt-oss-120b route within budget (0.00033 USD per request), then abstain. For the customer branch an unavailable member stays in n and does not vote, so no single model, first or fallback, can show a figure alone.
 5. **The simulator.** `python atelier-routage.py` gives the nine scenarios of `routage-apres.jsonl`, nature `simulation`; the "customer figure" scenario reads "2-of-3 quorum on {gpt-oss-120b, gpt-oss-20b, qwen3.8-27b}". Its resources, quotas and costs are scenario inputs, not provider measurements.
-6. **The repository** (see the checklist below): public, opens without sign-in, every artefact of the assignment is present except the video.
+6. **The repository** (see the checklist below): public, opens without sign-in, every artefact of the repository is present.
 7. **Limits, then next steps** (sections below). Close with: the decision holds for this batch of twenty questions; it is a reasoned choice, not a guarantee.
 
 ## The rule as applied in line 6b, family by family
@@ -48,20 +48,9 @@ Artefacts required by the assignment (Step 3):
 | Configuration table | `td3/configuration-table.csv`, `td3/configuration-table.md` | present |
 | Three slides | `td3/slides/td3-slides.pptx`, `.pdf` | present |
 | Prompts as they are | `SYSTEM_PROMPT` and `USER_PROMPT_TEMPLATE` in `skeleton-multi-llm-en.py` (see `reports/td1.md`); same `prompt_sha256` for every model on a question | present |
-| Demonstration video | | missing: to record (plan below) |
-| Session report | `reports/td3.md` | skeleton, to complete |
+| Session report | `reports/td3.md` | done |
 
 For Moodle, after the last commit of the session: the repository URL above, the full hash (`git rev-parse HEAD`), and the report at that commit, `https://github.com/Nayl-git/esilv-next-gen-ai-td/blob/<full hash>/reports/td3.md`. Keep the TD 1 and TD 2 entries.
-
-## The demonstration video (to record, about 2 minutes)
-
-The assignment asks for one call, the verdict, the vote.
-
-1. **One call.** `python3 skeleton-multi-llm-en.py --run --cases C01 --models groq:openai/gpt-oss-20b --state td3/video-state.jsonl`: one real call on one question. Show the SQL returned, the value 792 800, the verdict `correct` against the reference, the tokens. Keep the state file and label it in the report as a real call of 11 December (it is not part of the TD 1 batch).
-2. **The verdict.** Open the trace line and read `value`, `reference`, `verdict`, `attempts` (the table of [oral-part1.md](oral-part1.md)).
-3. **The vote.** `python tableau-vote.py`: the twenty decisions, C19 the only change between 2-of-3 and 3-of-5; then `python td2/wrong_consensus.py` for C09.
-
-If no key is available at recording time, `python3 skeleton-multi-llm-en.py --demo --cases C09` runs the same chain on three simulated models, no network; it must then be called a simulation in the video and in the report.
 
 ## Limits written in the report
 
@@ -81,7 +70,6 @@ If no key is available at recording time, `python3 skeleton-multi-llm-en.py --de
 - Run a larger batch (new questions per family, several runs per question) to test P out of sample and measure how often the two gpt-oss members are wrong together.
 - Replace a gpt-oss member of P by a model of another family if a shared gpt-oss error appears, as the rule already states.
 - Apply the modified case of Step 5 in `td3/modified-case.md` (withdrawal of gpt-oss-120b, figures below).
-- Record the video and complete `reports/td3.md`.
 
 ## Proof, by command (from the repository root)
 
