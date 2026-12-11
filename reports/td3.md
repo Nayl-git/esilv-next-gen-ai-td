@@ -94,9 +94,9 @@ Limits:
 | FeliciaEsilv | A | Step 1: data of the day, configuration table, script, hand calculation (`abaf86a`) |
 | ambrere | A | Step 1 with Pair A |
 | AmandineBaranger | A | Step 1 with Pair A |
-| SinaESILV (Sina BALAEI) | A | Step 1 with Pair A |
 | francktank (Franck TANKHAPANYA) | B | Step 2: first `outcomes.py`, `decision.md`, the three slides and their script (`b7d1760`, `cde3511`) |
 | enkimlt (Enki MILLET) | B | Step 2: fix of line 6 to the rule of TD 2 (6b), slide 3 (`5d71267`); review of Pair C (`59e052d`); Step 5, modified case (`bb6608d`); answer to the review of Pair B; Step 6, `slide3-sources.md`; this report |
+| SinaESILV (Sina BALAEI) | B | Step 2 with Pair B: outcomes, decision and slides |
 | Nayl-git (Nayl SAIFOUDINE) | C | Structure of `td3/` and report skeleton (`23ebcbd`); Step 3, `analysis.md` and `analysis-calc.py` (`f66e214`); oral slides |
 | PierreBOUDRAA (Pierre BOUDRAA) | C | Reviews of Pairs A and B, costs and outcomes recomputed (`49be636`, `c94a07a`); oral notes |
 | nohamsantenac (Noham SANTENAC) | C | Oral notes, part 2: configurations, costs, decision, interval (`3c876ad`) |
