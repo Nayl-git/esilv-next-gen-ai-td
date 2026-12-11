@@ -1,14 +1,22 @@
 # TD 3: quantifying and deciding (sub-group DIA2-1)
 
-Status: structure only. Nothing below is computed yet; the day's data (`day-prices.csv`, `traces-day-model.csv` and `.jsonl`, `modified-case-en.md`) must be copied here first.
+Status: Step 1 (Pair A) computed. The four files of the day are copied here from
+`https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/students/td3-day/index.html`
+(online at 13:30, 11/12/2026); `traces-day-model.csv` has SHA-256
+`52e5a5e3425bddadac4073d53c8d94e0c016f87082892054f890ec1397bd5c6b` and `traces-day-model.jsonl`
+`f37a43b8c60a28a4890129f9fdf4632d669de6ae5c854a9c4d1e67045b9510e7`, identical to the files online.
 
 ## Files
 
 | File | Owner | Status |
 |---|---|---|
 | `README.md` | all | this file: hand calculation of one call, rebuild command |
-| `configuration-table.csv` | A | to do: at least six configurations |
-| `configuration-calc.py` | A | to do: rebuilds the table from the day's data |
+| `day-prices.csv` | data of the day | copied: dated prices, gpt-oss-120b and gpt-oss-20b updated on 2026-12-02 |
+| `traces-day-model.csv`, `traces-day-model.jsonl` | data of the day | copied: 20 replay lines of `inclusionai/ling-3.0-flash-sante:free` |
+| `modified-case-en.md` | data of the day | copied: the fact of Step 5 |
+| `configuration-table.csv` | A | done: eight lines (six required, line 6 for two uses, optional 3-of-5) |
+| `configuration-table.md` | A | done: readable table, outcome per question, limitations per line |
+| `configuration-calc.py` | A | done: rebuilds both files from the data of the day |
 | `decision.md` | B | to do: issues and decision |
 | `slides/` | B | to do: three slides |
 | `analysis.md` | C | to do: analysis |
@@ -18,11 +26,34 @@ Status: structure only. Nothing below is computed yet; the day's data (`day-pric
 
 ## Hand calculation of one call
 
-To do: one call taken from `traces-day-model.csv`, with input tokens, output tokens, prices from `day-prices.csv`, and the result of (input × input price + output × output price) / 1 000 000.
+Trace line `groq:openai/gpt-oss-120b:C01` of [traces-td1.csv](../traces-td1.csv) (source `state-A.jsonl`, nature `real`, HTTP 200, attempt 1).
+
+- Question C01: "What is the revenue excluding VAT, in euro cents, of the orders placed from 2026-03-01 00:00:00 to 2026-06-01 00:00:00?" (value 792800, correct).
+- Model: `openai/gpt-oss-120b` on Groq.
+- Input tokens (`tokens_prompt`): 638. Output tokens (`tokens_completion`): 101. The 19 reasoning tokens are already inside the 101 on the Groq route, so they are not added again.
+- Prices of the day ([day-prices.csv](day-prices.csv), Groq Developer, 2026-12-02, https://console.groq.com/docs/models): input 0.33 USD and output 0.71 USD per million tokens.
+- Cost: (638 × 0.33 + 101 × 0.71) / 1 000 000 = (210.54 + 71.71) / 1 000 000 = **0.00028225 USD** excluding tax.
+
+With the kit prices of 05/10/2026 (0.15 and 0.60), the same call would be 0.0001563 USD: a table built on those prices is wrong for this session.
+
+The day model cannot be costed this way: a line such as `openrouter:inclusionai/ling-3.0-flash-sante:free:C01` (648 input, 94 output tokens) has no dated price for a paid route of the same model in `day-prices.csv` ("none: no endpoint serves this model"), so its cost is N/A, not 0.
 
 ## Rebuild command
 
-To do: the command, run from the repository root, that rebuilds `configuration-table.csv`.
+From the repository root, standard library only, no network:
+
+```
+python3 td3/configuration-calc.py
+```
+
+It reads `traces-td1.csv`, `reference-td1.csv`, `td3/traces-day-model.csv` and `td3/day-prices.csv`, takes each quorum decision with `Orchestrateur.vote_k_sur_n` of `skeleton-multi-llm-en.py`, compares with the reference only after the decision, and writes `td3/configuration-table.csv` and `td3/configuration-table.md`.
+
+## Notes on the table
+
+- No model of the five was replaced in TD 1: they are the five models of the 14 October 2026 selection. The 8 HTTP 401 of the first dots-3-note run (`state-E.jsonl`) are kept as access failures in line 7.
+- Line 6 depends on the use, because the TD 2 rule gives one check per use. 6a is the internal dashboard (F1, F3: gpt-oss-20b alone; F2: gpt-oss-120b with read-only execution and zero check; F2b, F4: 2-of-3 on P). 6b is the customer-facing figure (2-of-3 on P = gpt-oss-120b, gpt-oss-20b, qwen3.8-27b, on every family). The payout branch is the 3-of-5 quorum of line 7, plus a deterministic recomputation and a human review that have no token cost and are not in the table.
+- Real spend: OpenRouter gives `cost_native` = 0; refused calls cost 0 with their HTTP status as proof. Groq gives no native cost, and no dated proof of the Groq free plan is stored in the repository, so every line with a Groq call has a real spend of N/A. If a member adds a dated proof of the free plan (Groq console, plan and date), the Groq lines can be set to 0.
+- `elapsed_seconds` is the sum of the latencies of all calls of the line, as if they ran one after the other.
 
 ## Conventions
 
