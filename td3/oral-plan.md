@@ -1,10 +1,10 @@
 # TD 3, Step 3: oral presentation, three slides, 6 to 7 minutes
 
-Status: draft plan. Names to fill in.
+Status: plan used for the oral of 11/12/2026.
 
-Format: three slides, one per TD (TD 1, TD 2, TD 3), each presented by one member, about 2 minutes each, plus about 30 seconds of margin: 6 to 7 minutes in all. The slides are [slides/td3-slides.pptx](slides/td3-slides.pptx). The panel's questions refer back to the traces: where this figure comes from, which line shows it.
+Format: three slides, one per TD (TD 1, TD 2, TD 3), each presented by one member, about 2 minutes each, plus about 30 seconds of margin: 6 to 7 minutes in all. The deck is [slides/td3-slides-oral.pptx](slides/td3-slides-oral.pptx) (PDF: [slides/td3-slides-oral.pdf](slides/td3-slides-oral.pdf)); the three slides of the assignment, [slides/td3-slides.pptx](slides/td3-slides.pptx), hold the detailed tables. The panel's questions refer back to the traces: where this figure comes from, which line shows it.
 
-Note: the assignment text in the repository says 20 minutes per sub-group (proposal, school approval pending); the format used here is 6 to 7 minutes. If the time changes, the long notes below can be used in full.
+Note: the local copy of the assignment ([../enonce-td3-en.md](../enonce-td3-en.md)) is an older version (20 minutes per sub-group, a demonstration video); the final assignment online (pack 2026-12-11-students-8) sets an oral of 5 to 7 minutes and asks for no video.
 
 ## Slide 1, TD 1: the models compared (member 1, about 2 min)
 
@@ -14,12 +14,12 @@ Note: the assignment text in the repository says 20 minutes per sub-group (propo
 - The cause of the failures: every wrong value involves the age condition.
 - Long notes: [oral-part1.md](oral-part1.md) (reference, traces, how a trace line is read).
 
-## Slide 2, TD 2: the quorum and the wrong consensus (member 3, about 2 min, plus 20 s for the repository and the video)
+## Slide 2, TD 2: the quorum and the wrong consensus (member 3, about 2 min, plus 20 s for the repository)
 
 - The vote: fixed 2-of-3 panel, 15 correct, 5 abstentions, 0 wrong; 3-of-5, 16 / 4 / 0; C19 is the only change (1 990, after a retry).
 - The wrong consensus: C09, qwen and dots both return 0 for 487 980, with two different SQL errors.
 - What detects it: the zero check and the deterministic recomputation (`td2/recompute.py`).
-- The repository opens without sign-in; the demonstration video (one call, the verdict, the vote) is to be recorded.
+- The repository opens without sign-in.
 - Long notes: [oral-part1.md](oral-part1.md), sections vote and wrong consensus.
 
 ## Slide 3, TD 3: the recommendation (member 2, about 2.5 min)

@@ -8,12 +8,29 @@ sub-group. Read the environment guide first and finish preparation by 18 October
 
 ## Sub-group DIA2-1
 
-This repository is the shared repository of sub-group **DIA2-1** for TD 1 to TD 3.
+This repository is the shared repository of sub-group **DIA2-1** (class DIA2) for TD 1 to TD 3. Kit pack
+`2026-10-14-students-1` (TD 1 and TD 2); TD 3 follows the final assignment of pack `2026-12-11-students-8`
+(the local copy [enonce-td3-en.md](enonce-td3-en.md) is the older version of the kit, kept unchanged).
+
+Members (pair of TD 3; the pairs of TD 1 and TD 2 are in each report):
+
+| Name | GitHub account | TD 3 pair |
+|---|---|---|
+| Felicia AFONSO | FeliciaEsilv | A |
+| Amandine BARANGER | AmandineBaranger | A |
+| Ambre DEBROU | ambrere | A |
+| Enki MILLET | enkimlt | B |
+| Franck TANKHAPANYA | francktank | B |
+| Sina BALAEI | SinaESILV | B |
+| Nayl SAIFOUDINE | Nayl-git | C |
+| Pierre BOUDRAA | PierreBOUDRAA | C |
+| Noham SANTENAC | nohamsantenac | C |
 
 | Session | Folder | Report | Results |
 |---|---|---|---|
 | TD 1, 21 October 2026 | [td1/](td1/README.md) | [reports/td1.md](reports/td1.md) | [reference-td1.csv](reference-td1.csv), [traces-td1.csv](traces-td1.csv), [model-question-comparison-en.csv](model-question-comparison-en.csv), [five-model-summary-en.csv](five-model-summary-en.csv) |
 | TD 2, 18 November 2026 | [td2/](td2/README.md) | [reports/td2.md](reports/td2.md), hand-in by 22 November | vote: [skeleton-multi-llm-en.py](skeleton-multi-llm-en.py), [tableau-vote.py](tableau-vote.py); wrong consensus: [td2/wrong-consensus-C09.md](td2/wrong-consensus-C09.md), [td2/wrong_consensus.py](td2/wrong_consensus.py); routing: [atelier-routage.py](atelier-routage.py), [routage-avant.jsonl](routage-avant.jsonl), [routage-apres.jsonl](routage-apres.jsonl) |
+| TD 3, 11 December 2026 | [td3/](td3/README.md) | [reports/td3.md](reports/td3.md), hand-in by 13 December | configuration table: [td3/configuration-table.md](td3/configuration-table.md), [td3/configuration-calc.py](td3/configuration-calc.py); decision: [td3/decision.md](td3/decision.md); analysis: [td3/analysis.md](td3/analysis.md); slides: [td3/slides/td3-slides.pdf](td3/slides/td3-slides.pdf), oral deck (one slide per TD) [td3/slides/td3-slides-oral.pdf](td3/slides/td3-slides-oral.pdf); modified case: [td3/modified-case.md](td3/modified-case.md); sources of slide 3: [td3/slide3-sources.md](td3/slide3-sources.md); reviews: [A](td3/review-A.md), [B](td3/review-B.md), [C](td3/review-C.md) |
 
 The kit scripts, the database and the TD 1 result files stay at the repository root: the scripts look for them there. Each `tdN/` folder holds the README that indexes that session.
 

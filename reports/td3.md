@@ -1,6 +1,6 @@
 # TD 3 report: quantifying and deciding
 
-Session 3, 11 December 2026. Sub-group DIA2-1. Assignment: the online TD 3 assignment (version of 2026-12-10; the
+Session 3, 11 December 2026. Sub-group DIA2-1. Assignment: the online TD 3 assignment (final version, pack 2026-12-11-students-8 of 07/12/2026; the
 local copy [enonce-td3-en](../enonce-td3-en.md) is an older version, see "Causes and limits"). Work folder:
 [td3/](../td3/).
 
@@ -28,17 +28,20 @@ calls made by us.
 | 1: configuration table | A | done | [configuration-table.md](../td3/configuration-table.md), [configuration-calc.py](../td3/configuration-calc.py), one call computed by hand in [td3/README.md](../td3/README.md); commit `abaf86a` |
 | 2: outcomes and decision, three slides | B | done | [decision.md](../td3/decision.md), [outcomes.py](../td3/outcomes.py), [slides/](../td3/slides/); commits `b7d1760`, `cde3511`, fixed in `5d71267` |
 | 3: analysis | C | done | [analysis.md](../td3/analysis.md), [analysis-calc.py](../td3/analysis-calc.py); commit `f66e214` |
-| 4: cross-review | all | done | [review-A.md](../td3/review-A.md) (C reviews A), [review-B.md](../td3/review-B.md) (C reviews B), [review-C.md](../td3/review-C.md) (B reviews C); commits `59e052d`, `49be636`, `c94a07a`, fixes in `f66e214` and `bb6608d` |
+| 4: cross-review | all | done | [review-A.md](../td3/review-A.md) (C reviews A), [review-B.md](../td3/review-B.md) (C reviews B), [review-C.md](../td3/review-C.md) (B reviews C); commits `59e052d`, `49be636`, `c94a07a`, fixes in `f66e214`, `bb6608d` and the commit after `be41a7c` (review-A) |
 | 5: modified case | B | done | [modified-case.md](../td3/modified-case.md), [modified-case-table.md](../td3/modified-case-table.md), [modified-case-calc.py](../td3/modified-case-calc.py); commit `bb6608d` |
 | 6: slide 3 sources | B for C | done after 17:30 | [slide3-sources.md](../td3/slide3-sources.md) |
+| Oral | C | done | deck of the oral, one slide per TD: [td3-slides-oral.pdf](../td3/slides/td3-slides-oral.pdf), built by [make_oral_slides.py](../td3/slides/make_oral_slides.py); speaker plan [oral-plan.md](../td3/oral-plan.md); commit `8ea9943` |
 
 Commit of 15:30: the first table and the first decision were pushed before 15:30 (`f66e214`, 15:10) and are kept
 as they are; the modified case is in separate files. The table is rebuilt from a fresh clone with
 `python td3/configuration-calc.py` (checked: `git status` shows no change afterwards).
 
-Incomplete: the fixes proposed in [review-A.md](../td3/review-A.md) (tie-break by date in `configuration-calc.py`,
-a note on the two reference values that start with a space, one sentence on line 7) are not applied; they change
-no figure. `slide3-sources.md` was pushed after the last commit of the session (17:16).
+After the last commit of the session (17:16): `slide3-sources.md` was pushed, then the three fixes proposed in
+[review-A.md](../td3/review-A.md) were applied (tie-break by date in `configuration-calc.py`, a note in
+[td3/README.md](../td3/README.md) on the two reference values that start with a space, one sentence in the
+limitations of line 7). Only the `limitations` cell of line 7 changes in the two tables; every count and cost, and
+the outputs of `outcomes.py` and `analysis-calc.py`, are identical to those of `be41a7c`.
 
 ## Successes and failures
 
@@ -59,6 +62,9 @@ Observed facts:
   without proof; it is now N/A.
 - **Failure, then fix: Step 3 first produced oral notes instead of `analysis.md`** (see "Causes"). Found by the
   review of Pair C (`59e052d`), fixed at `f66e214` before 15:30.
+- **Same weakness in the table script, fixed after the session.** `configuration-calc.py` broke the same tie by file
+  order (it kept the later row, which was right only because the `state-E2` rows come after the `state-E` rows);
+  it now uses the date, like `outcomes.py`. Line 7 stays at 16 / 0 / 4 ([review-A.md](../td3/review-A.md)).
 - **Failure found by the review, fixed: `outcomes.py` could keep a refused call** when two rows of a cell have the
   same attempt number (dots-3-note, C01 to C08). No line of the decision uses dots-3-note, so no figure changed;
   fixed with a tie-break by date (`bb6608d`), outputs identical before and after.
@@ -91,13 +97,13 @@ Limits:
 
 | GitHub account | Pair | Contribution |
 |---|---|---|
-| FeliciaEsilv | A | Step 1: data of the day, configuration table, script, hand calculation (`abaf86a`) |
-| ambrere | A | Step 1 with Pair A |
-| AmandineBaranger | A | Step 1 with Pair A |
+| FeliciaEsilv (Felicia AFONSO) | A | Step 1: data of the day, configuration table, script, hand calculation (`abaf86a`) |
+| ambrere (Ambre DEBROU) | A | Step 1 with Pair A |
+| AmandineBaranger (Amandine BARANGER) | A | Step 1 with Pair A |
 | francktank (Franck TANKHAPANYA) | B | Step 2: first `outcomes.py`, `decision.md`, the three slides and their script (`b7d1760`, `cde3511`) |
 | enkimlt (Enki MILLET) | B | Step 2: fix of line 6 to the rule of TD 2 (6b), slide 3 (`5d71267`); review of Pair C (`59e052d`); Step 5, modified case (`bb6608d`); answer to the review of Pair B; Step 6, `slide3-sources.md`; this report |
 | SinaESILV (Sina BALAEI) | B | Step 2 with Pair B: outcomes, decision and slides |
-| Nayl-git (Nayl SAIFOUDINE) | C | Structure of `td3/` and report skeleton (`23ebcbd`); Step 3, `analysis.md` and `analysis-calc.py` (`f66e214`); oral slides |
+| Nayl-git (Nayl SAIFOUDINE) | C | Structure of `td3/` and report skeleton (`23ebcbd`); Step 3, `analysis.md` and `analysis-calc.py` (`f66e214`); oral deck, one slide per TD (`8ea9943`) |
 | PierreBOUDRAA (Pierre BOUDRAA) | C | Reviews of Pairs A and B, costs and outcomes recomputed (`49be636`, `c94a07a`); oral notes |
 | nohamsantenac (Noham SANTENAC) | C | Oral notes, part 2: configurations, costs, decision, interval (`3c876ad`) |
 
@@ -108,8 +114,8 @@ produced by a script of the repository and was recomputed by another pair during
 
 ## Next steps
 
-- Apply the fixes of [review-A.md](../td3/review-A.md) (tie-break by date, note on the reference values, sentence
-  on line 7) and record them in the review.
+- Store a dated proof of the Groq free plan (console, plan, date) so that the Groq lines can show a real spend of 0
+  instead of N/A.
 - Test the rule on new questions not used to choose P, to measure the rate of disagreement and abstention of P.
 - Add a fallback for a withdrawn model to the rule (today a withdrawn member stays in n and the quorum abstains
   more often) and keep alerts on HTTP 404, 401 and 429 and on price changes.

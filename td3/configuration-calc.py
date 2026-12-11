@@ -145,12 +145,14 @@ def actual_spend(r):
 
 # ---------------------------------------------------------------- outcomes
 def last_row(rows, member, case):
-    sel = None
-    for r in rows:
-        if (r["provider"], r["model_requested"]) == member and r["case_id"] == case:
-            if sel is None or int(r["attempts"] or 0) >= int(sel["attempts"] or 0):
-                sel = r
-    return sel
+    """Last attempt of a cell: highest attempt number, ties broken by date_utc (review-A, finding 2).
+
+    dots-3-note has two rows with attempts = 1 on C01 to C08 (HTTP 401 of state-E, answer of state-E2):
+    the later date wins, whatever the order of the rows in the file. Same rule as outcomes.py.
+    """
+    cand = [r for r in rows
+            if (r["provider"], r["model_requested"]) == member and r["case_id"] == case]
+    return max(cand, key=lambda r: (int(r["attempts"] or 0), r.get("date_utc", ""))) if cand else None
 
 
 def proposal(rows, member, case):
@@ -312,7 +314,9 @@ def build():
         ("7 TD 2 quorum 3-of-5 (optional; model part of the payout branch)", "3 of 5",
          quorum([G120, NORTH, QWEN, G20, DOTS], 3), "real",
          "north-mini-code and dots-3-note have no paid route: total N/A. Includes the 8 dots HTTP 401 of the first run "
-         "(state-E) and the 6 Groq HTTP 429. Payout branch also needs recomputation and human review, not costed here. "
+         "(state-E) and the 6 Groq HTTP 429. Its known subtotal equals line 6b's: the costable calls are the same "
+         "Groq calls (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b); this is not a copy error. "
+         "Payout branch also needs recomputation and human review, not costed here. "
          + groq_only),
     ]
     table, details = [], {}

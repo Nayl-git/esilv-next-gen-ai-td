@@ -40,4 +40,11 @@ Other checks:
 
 ## What was fixed
 
-Waiting for Pair A's answer. Proposed: finding 2, tie-break by `date_utc` in `configuration-calc.py` (no figure changes); finding 3, a note in `td3/README.md`; finding 4, one sentence in the limitations of line 7. The fixes and their commit are recorded here.
+Proposed by Pair C: finding 2, tie-break by `date_utc` in `configuration-calc.py` (no figure changes); finding 3, a note in `td3/README.md`; finding 4, one sentence in the limitations of line 7. The fixes and their commit are recorded here.
+
+Fixes applied for Pair A, 11/12/2026, in the commit that follows `be41a7c` (message "TD 3 (Pair A): apply the review of Pair C"):
+
+- **Finding 2, accepted and fixed.** `last_row` in [configuration-calc.py](configuration-calc.py) now takes the highest `attempts` and breaks a tie by `date_utc`, the same rule as `outcomes.py` line 59. The choice no longer depends on the order of the rows in `traces-td1.csv`.
+- **Finding 3, accepted: note added.** [README.md](README.md), "Notes on the table", says that the reference values are compared as integers and that C03 and C04 start with a space in `reference-td1.csv`. The file is left unchanged: it is the TD 1 deliverable, and a stripped cell would change no figure.
+- **Finding 4, accepted and fixed.** The limitations of line 7 now say that its known subtotal equals line 6b's because the costable calls are the same Groq calls, and that it is not a copy error. The sentence gives no figure, so it stays true in the modified case (both subtotals are 0.02551978 USD there).
+- **Check.** `python td3/configuration-calc.py` and `python td3/modified-case-calc.py` were run again: in `configuration-table.csv` and `modified-case-table.csv` only the `limitations` cell of line 7 changes, and every count and cost is identical. The outputs of `python td3/outcomes.py`, `python td3/outcomes.py --modified` and `python td3/analysis-calc.py` are identical to those of `be41a7c`. No figure of `decision.md`, `analysis.md`, `modified-case.md`, the slides or `slide3-sources.md` changes.
