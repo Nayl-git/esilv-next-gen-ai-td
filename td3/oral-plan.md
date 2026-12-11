@@ -1,42 +1,39 @@
-# TD 3, Step 3: oral presentation, split in three parts
+# TD 3, Step 3: oral presentation, three slides, 6 to 7 minutes
 
-Status: draft plan. Names to fill in. Source: [enonce-td3-en](../enonce-td3-en.md), Step 3: 20 minutes per sub-group, each member presents one part; the panel's questions refer back to the traces.
+Status: draft plan. Names to fill in.
 
-Timing: 20 minutes in all. About 6 minutes per member, plus about 2 minutes for questions to the member who is asked.
+Format: three slides, one per TD (TD 1, TD 2, TD 3), each presented by one member, about 2 minutes each, plus about 30 seconds of margin: 6 to 7 minutes in all. The slides are [slides/td3-slides.pptx](slides/td3-slides.pptx). The panel's questions refer back to the traces: where this figure comes from, which line shows it.
 
-## Member 1: reference, traces, vote, wrong consensus (about 6 min)
+Note: the assignment text in the repository says 20 minutes per sub-group (proposal, school approval pending); the format used here is 6 to 7 minutes. If the time changes, the long notes below can be used in full.
 
-- The reference: `reference-td1.csv`, the twenty questions, one example question with its SQL.
-- The traces: `traces-td1.csv`, `td3/traces-day-model.csv`; how a trace line is read (value, verdict, attempt).
-- The vote: `vote_k_sur_n` in `skeleton-multi-llm-en.py`; the 2-of-3 table (15 / 5 / 0) from [reports/td2.md](../reports/td2.md), Step 1.
-- The wrong consensus: C09, qwen3.8-27b and dots-3-note both return 0 for 487 980; the fixed panel abstains.
-- Proof: `python tableau-vote.py` and `python td2/wrong_consensus.py`.
+## Slide 1, TD 1: the models compared (member 1, about 2 min)
 
-Likely questions: why does an error stay in n? Why does C19 change with 3-of-5? (retry after HTTP 429.)
+- The reference: `reference-td1.csv`, 20 questions; one example, C01 (792 800 cents).
+- The traces: `traces-td1.csv`, 114 rows, 5 models; the day model is replayed (`td3/traces-day-model.csv`).
+- The table of 20 questions x 6 models: gpt-oss-120b 20 of 20, gpt-oss-20b 18, day model 18, qwen 14, dots 14, north-mini 11.
+- The cause of the failures: every wrong value involves the age condition.
+- Long notes: [oral-part1.md](oral-part1.md) (reference, traces, how a trace line is read).
 
-## Member 2: configurations, costs, decision, equilibrium and interval (about 6 min)
+## Slide 2, TD 2: the quorum and the wrong consensus (member 3, about 2 min, plus 20 s for the repository and the video)
 
-- The configuration table: `td3/configuration-table.md`, eight lines, prices dated 2 December 2026 (`td3/day-prices.csv`).
-- One hand calculation: line `groq:openai/gpt-oss-120b:C01`, 638 and 101 tokens, 0.00028225 USD.
-- The use case and the decision: line 6b, customer-facing figure, [td3/decision.md](decision.md).
-- Equilibrium: the cost of an error at which line 6b and line 1 cost the same, 0.01475 USD ("E = 0.01475" on the slide, to be checked by C).
-- Interval: 0 wrong of 20 gives 0 % to 16.1 % (Wilson 95 %).
-- Proof: `python td3/configuration-calc.py`, `python td3/outcomes.py`.
+- The vote: fixed 2-of-3 panel, 15 correct, 5 abstentions, 0 wrong; 3-of-5, 16 / 4 / 0; C19 is the only change (1 990, after a retry).
+- The wrong consensus: C09, qwen and dots both return 0 for 487 980, with two different SQL errors.
+- What detects it: the zero check and the deterministic recomputation (`td2/recompute.py`).
+- The repository opens without sign-in; the demonstration video (one call, the verdict, the vote) is to be recorded.
+- Long notes: [oral-part1.md](oral-part1.md), sections vote and wrong consensus.
 
-Likely questions: why is line 6b not line 2 (gpt-oss-120b alone, 0.000397)? Answer: no check, one model; break-even at 0.00064 % wrong.
+## Slide 3, TD 3: the recommendation (member 2, about 2.5 min)
 
-## Member 3: rule, repository, video, limits and next steps (about 6 min)
-
-- The routing rule of TD 2 as applied in line 6b: families, first model, check, fallback, from [td2/](../td2/) and `atelier-routage.py`.
-- The limits written in the report: 20 questions, one run each, replayed day model, real spend N/A on Groq lines, no dated proof of the free plan.
-- The repository opens without sign-in: check on a fresh clone; the commit hash and the report link for Moodle.
-- The demonstration video: one call, the verdict, the vote (to record; not yet in the repository).
-- Next steps: what we would change (a dated proof of the free plan, a larger batch, the modified case of Step 5).
-
-Likely questions: where does the 200 USD come from? (Lecture 3 worked example, slide 33, plus our hypothesis.) What changes if the day model is withdrawn? (`td3/outcomes.py --modified`.)
+- The use case: a figure shown to the customer; an error 200 USD, an abstention 2 USD (hypotheses, Lecture 3 slide 33).
+- The configurations: two cost columns, API-equivalent and real spend, never added; real spend N/A on Groq lines.
+- The decision: line 6b, the 2-of-3 quorum on P plus the zero check; total 0.001673 USD per question, against 0.000397 for gpt-oss-120b alone.
+- The tipping point 0.01475 USD per error and the Wilson interval 0 % to 16.1 %.
+- The limits: 20 questions, one run per cell, day model replayed.
+- Long notes: [oral-part2.md](oral-part2.md).
 
 ## Before the oral
 
-- Each member opens the file of their part and can point to the line that proves each figure.
-- Slide 3 figures are listed in `td3/slide3-sources.md` (still empty).
-- Confirm the names of the three members and their parts.
+- Each member rehearses their slide aloud with a timer: 2 minutes, not more.
+- Each member can point to the line that proves each figure of their slide.
+- Slide 3 refers to `td3/analysis.md` and `td3/slide3-sources.md`: both must contain something before the oral.
+- Confirm the names and the assignment of the three slides.
