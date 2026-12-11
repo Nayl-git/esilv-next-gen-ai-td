@@ -17,8 +17,9 @@ Status: Step 1 (Pair A) computed. The four files of the day are copied here from
 | `configuration-table.csv` | A | done: eight lines (six required, line 6 for two uses, optional 3-of-5) |
 | `configuration-table.md` | A | done: readable table, outcome per question, limitations per line |
 | `configuration-calc.py` | A | done: rebuilds both files from the data of the day |
-| `decision.md` | B | to do: issues and decision |
-| `slides/` | B | to do: three slides |
+| `outcomes.py` | B | done: outcomes and total cost per question of six lines (`python td3/outcomes.py`, `--modified` for Step 5); call costs equal to `configuration-table.csv` |
+| `decision.md` | B | done: use case, total cost per question, recommendation (line 6b) and its check |
+| `slides/` | B | done: `td3-slides.pptx` and `.pdf`, built by `python td3/slides/make_slides.py` (needs python-pptx) |
 | `analysis.md` | C | to do: analysis |
 | `review-A.md`, `review-B.md`, `review-C.md` | cross-review | to do |
 | `modified-case.md` | all | step 5, after the 15:30 commit |

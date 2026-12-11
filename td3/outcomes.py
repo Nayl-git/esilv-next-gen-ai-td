@@ -16,13 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 G120, G20, QWEN = ("groq", "openai/gpt-oss-120b"), ("groq", "openai/gpt-oss-20b"), ("groq", "qwen/qwen3.8-27b")
 NORTH = ("openrouter", "cohere/north-mini-code:free")
 DAY = ("openrouter", "inclusionai/ling-3.0-flash-sante:free")
-FAMILY_FIRST = {  # routing rule of TD 2 (reports/td2.md, Step 3): first model per family
-    **{c: G20 for c in ["C01", "C04", "C05", "C06", "C07", "C20"]},   # F1 period
-    **{c: G120 for c in ["C02", "C08", "C09", "C11"]},                # F2 age at a date
-    "C10": G120,                                                      # F2b age at the order
-    **{c: G20 for c in ["C03", "C12", "C13", "C14"]},                 # F3 product list
-    **{c: G20 for c in ["C15", "C16", "C17", "C18", "C19"]},          # F4 combinations
-}
+# Routing rule of TD 2 (reports/td2.md, Step 3, "The rule"): for a customer-facing figure, every
+# family goes to the 2-of-3 quorum on the declared panel P (+ zero check on F2, F2b, no model call).
+P = [G120, G20, QWEN]
 CASES = [f"C{i:02d}" for i in range(1, 21)]
 
 # Named use case (see td3/decision.md): a figure shown to the customer.
@@ -100,27 +96,13 @@ def main():
             out.append((c, d["value"] if d["consensus"] else None)); used += [(m, c) for m in panel]
         return out, used
 
-    def routing():
-        out, used = [], []
-        for c in CASES:
-            first = FAMILY_FIRST[c]
-            used.append((first, c))
-            v = value_of(last_row(rows, first, c, withdrawn))
-            if v is None and first == G20 and withdrawn != G120:
-                # fallback of F1/F3/F4: gpt-oss-120b (never needed on the stored traces)
-                used.append((G120, c)); v = value_of(last_row(rows, G120, c, withdrawn))
-            elif v is None and first == G120 and a.modified:
-                pass  # F2/F2b: no other eligible model, the paid route is the same withdrawn model -> abstain
-            out.append((c, v))
-        return out, used
-
     configs = [
         ("1 gpt-oss-20b alone", *single(G20)),
         ("2 gpt-oss-120b alone", *single(G120)),
         ("3 day model alone (ling-3.0-flash-sante:free)", *single(DAY)),
         ("4 2-of-3 TD 2 {120b, north-mini, qwen}", *quorum([G120, NORTH, QWEN])),
         ("5 2-of-3 of the day {120b, 20b, ling}", *quorum([G120, G20, DAY])),
-        ("6 routing rule of TD 2 (first model per family)", *routing()),
+        ("6b routing rule of TD 2, customer-facing figure (2-of-3 on P, every family)", *quorum(P)),
     ]
 
     print(f"Use case: figure shown to the customer; error {ERROR_COST} USD, abstention {ABSTENTION_COST} USD"

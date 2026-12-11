@@ -111,17 +111,18 @@ def main():
     title(s, "3. Recommendation for a figure shown to the customer",
           "Error 200 USD, abstention 2 USD (Lecture 3, slide 33 example values; our hypothesis). Prices of 2026-12-02. Frequencies of this batch of 20 questions.")
     data = [["Configuration", "Right / wrong / none", "API-equivalent / question", "Actual spend", "Total cost / question"],
-            ["1 gpt-oss-20b alone", "18 / 2 / 0", "0.000198 USD", "0 (Groq Free plan)", "20.000198 USD"],
-            ["2 gpt-oss-120b alone", "20 / 0 / 0", "0.000397 USD", "0 (Groq Free plan)", "0.000397 USD"],
-            ["5 2-of-3 of the day", "20 / 0 / 0", "N/A (known 0.000595)", "0 (free routes)", "N/A"],
-            ["6 routing rule (recommended)", "20 / 0 / 0", "0.000265 USD", "0 (Groq Free plan)", "0.000265 USD"]]
+            ["1 gpt-oss-20b alone", "18 / 2 / 0", "0.000198 USD", "N/A (Groq, no proof)", "20.000198 USD"],
+            ["2 gpt-oss-120b alone", "20 / 0 / 0", "0.000397 USD", "N/A (Groq, no proof)", "0.000397 USD"],
+            ["5 2-of-3 of the day", "20 / 0 / 0", "N/A (day model)", "N/A (Groq calls)", "N/A"],
+            ["6b routing rule (recommended)", "20 / 0 / 0", "0.001673 USD", "N/A (Groq, no proof)", "0.001673 USD"]]
     add_table(s, data, Inches(0.4), Inches(1.4), Inches(12.5), Inches(2.2), size=13)
-    bullets(s, ["Recommended: line 6, the routing rule of TD 2 (20b on F1, F3, F4; 120b on F2, F2b), checked by the deterministic recomputation td2/recompute.py and the zero check, also for the fallback model.",
-                "Tipping point (line 6 vs line 1, the cost of an error E moves): 0.000265 = 0.000198 + 2/20 x E, so E = 0.00067 USD. Above it the rule is cheaper; our 200 USD is far above.",
+    bullets(s, ["Recommended: line 6b, the routing rule of TD 2 for a customer-facing figure: 2-of-3 on P = {120b, 20b, qwen3.8-27b} for every family + zero check on F2, F2b. When P abstains, td2/recompute.py or a person.",
+                "Tipping point (line 6b vs line 1, the cost of an error E moves): 0.001673 = 0.000198 + 2/20 x E, so E = 0.01475 USD. Above it 6b is cheaper; our 200 USD is far above.",
                 "Uncertainty: 0 wrong of 20 gives a 95 % interval of 0 % to 16.1 % (Wilson). See td3/analysis.md for the decision read at the upper bound.",
                 "Limits: 20 questions, not independent, not real traffic; reference values only on this test bench; day model replayed; no general error rate.",
+                "Real spend N/A: Groq gives no native cost and no dated proof of its free plan is stored; line 5 known subtotal 0.01191698 USD is not a cost.",
                 "Sources of each figure: td3/slide3-sources.md. Rebuild: python td3/outcomes.py"],
-            Inches(0.4), Inches(3.8), Inches(12.5), Inches(3.5), size=13)
+            Inches(0.4), Inches(4.0), Inches(12.5), Inches(3.3), size=13)
 
     prs.save(OUT); print("written", OUT.relative_to(ROOT))
 
