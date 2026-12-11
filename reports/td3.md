@@ -41,7 +41,10 @@ After the last commit of the session (17:16): `slide3-sources.md` was pushed, th
 [review-A.md](../td3/review-A.md) were applied (tie-break by date in `configuration-calc.py`, a note in
 [td3/README.md](../td3/README.md) on the two reference values that start with a space, one sentence in the
 limitations of line 7). Only the `limitations` cell of line 7 changes in the two tables; every count and cost, and
-the outputs of `outcomes.py` and `analysis-calc.py`, are identical to those of `be41a7c`.
+the outputs of `outcomes.py` and `analysis-calc.py`, are identical to those of `be41a7c`. The final check of the
+repository added [prompts-en.md](../prompts-en.md) (the prompt of the kit, unchanged, asked in the TD 1 list) and
+[td1/check_prompts.py](../td1/check_prompts.py), which finds that the `prompt_sha256` of the 114 TD 1 trace lines
+and of the 20 lines of the day model is the hash of that prompt.
 
 ## Successes and failures
 
@@ -97,9 +100,9 @@ Limits:
 
 | GitHub account | Pair | Contribution |
 |---|---|---|
-| FeliciaEsilv (Felicia AFONSO) | A | Step 1: data of the day, configuration table, script, hand calculation (`abaf86a`) |
-| ambrere (Ambre DEBROU) | A | Step 1 with Pair A |
-| AmandineBaranger (Amandine BARANGER) | A | Step 1 with Pair A |
+| FeliciaEsilv (Felicia AFONSO) | A | Step 1, as a pair: data of the day copied and checked, configuration table, `configuration-calc.py`, hand calculation of one call (`abaf86a`, pushed from FeliciaEsilv's account); answer to the review of Pair C, fixes of findings 2 to 4 (`b83c3bc`) |
+| ambrere (Ambre DEBROU) | A | Step 1, as a pair: data of the day copied and checked, configuration table, `configuration-calc.py`, hand calculation of one call (`abaf86a`, pushed from FeliciaEsilv's account); answer to the review of Pair C, fixes of findings 2 to 4 (`b83c3bc`) |
+| AmandineBaranger (Amandine BARANGER) | A | Step 1, as a pair: data of the day copied and checked, configuration table, `configuration-calc.py`, hand calculation of one call (`abaf86a`, pushed from FeliciaEsilv's account); answer to the review of Pair C, fixes of findings 2 to 4 (`b83c3bc`) |
 | francktank (Franck TANKHAPANYA) | B | Step 2: first `outcomes.py`, `decision.md`, the three slides and their script (`b7d1760`, `cde3511`) |
 | enkimlt (Enki MILLET) | B | Step 2: fix of line 6 to the rule of TD 2 (6b), slide 3 (`5d71267`); review of Pair C (`59e052d`); Step 5, modified case (`bb6608d`); answer to the review of Pair B; Step 6, `slide3-sources.md`; this report |
 | SinaESILV (Sina BALAEI) | B | Step 2 with Pair B: outcomes, decision and slides |

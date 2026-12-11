@@ -20,11 +20,11 @@ Every model answers all period and product-list questions correctly. All failure
 
 | Deliverable | File |
 |---|---|
-| Twenty references, independently checked | [reference-td1.csv](../reference-td1.csv) |
+| Twenty references, independently checked | [reference-td1.csv](../reference-td1.csv); who wrote each query: [reports/td1.md](../reports/td1.md), "Contributions" (C01, C02 AmandineBaranger; C03, C04 FeliciaEsilv; C05, C06, C17 ambrere; C07, C08 Nayl-git; C09, C10 nohamsantenac; C11, C12 francktank; C13, C14 SinaESILV; C15, C16 PierreBOUDRAA; C18 to C20 enkimlt); all twenty checked by Nayl-git (SQL run again, value recomputed in Python from the CSV files) |
 | Merged traces, one line per attempt | [traces-td1.csv](../traces-td1.csv), [traces-td1.jsonl](../traces-td1.jsonl) |
 | Final result of each model/question, with its cause | [model-question-comparison-en.csv](../model-question-comparison-en.csv) |
 | The five models: index, prices, access, results by family | [five-model-summary-en.csv](../five-model-summary-en.csv) |
-| The prompt, as used | `SYSTEM_PROMPT` and `USER_PROMPT_TEMPLATE` in [skeleton-multi-llm-en.py](../skeleton-multi-llm-en.py), lines 104 to 121, unchanged from the kit |
+| The prompt, as used | [prompts-en.md](../prompts-en.md): system message and user template, unchanged from the kit (`SYSTEM_PROMPT` and `USER_PROMPT_TEMPLATE` in [skeleton-multi-llm-en.py](../skeleton-multi-llm-en.py), lines 104 to 121); `python td1/check_prompts.py` checks the `prompt_sha256` of every trace line |
 | Session report | [reports/td1.md](../reports/td1.md) |
 
 Cross-check queries written for C07 and C08: [C07.sql](../C07.sql), [C07-recoupement.sql](../C07-recoupement.sql), [C08.sql](../C08.sql), [C08-recoupement.sql](../C08-recoupement.sql).

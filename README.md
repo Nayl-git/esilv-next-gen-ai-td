@@ -28,11 +28,36 @@ Members (pair of TD 3; the pairs of TD 1 and TD 2 are in each report):
 
 | Session | Folder | Report | Results |
 |---|---|---|---|
-| TD 1, 21 October 2026 | [td1/](td1/README.md) | [reports/td1.md](reports/td1.md) | [reference-td1.csv](reference-td1.csv), [traces-td1.csv](traces-td1.csv), [model-question-comparison-en.csv](model-question-comparison-en.csv), [five-model-summary-en.csv](five-model-summary-en.csv) |
+| TD 1, 21 October 2026 | [td1/](td1/README.md) | [reports/td1.md](reports/td1.md) | [prompts-en.md](prompts-en.md), [reference-td1.csv](reference-td1.csv), [traces-td1.csv](traces-td1.csv), [model-question-comparison-en.csv](model-question-comparison-en.csv), [five-model-summary-en.csv](five-model-summary-en.csv) |
 | TD 2, 18 November 2026 | [td2/](td2/README.md) | [reports/td2.md](reports/td2.md), hand-in by 22 November | vote: [skeleton-multi-llm-en.py](skeleton-multi-llm-en.py), [tableau-vote.py](tableau-vote.py); wrong consensus: [td2/wrong-consensus-C09.md](td2/wrong-consensus-C09.md), [td2/wrong_consensus.py](td2/wrong_consensus.py); routing: [atelier-routage.py](atelier-routage.py), [routage-avant.jsonl](routage-avant.jsonl), [routage-apres.jsonl](routage-apres.jsonl) |
 | TD 3, 11 December 2026 | [td3/](td3/README.md) | [reports/td3.md](reports/td3.md), hand-in by 13 December | configuration table: [td3/configuration-table.md](td3/configuration-table.md), [td3/configuration-calc.py](td3/configuration-calc.py); decision: [td3/decision.md](td3/decision.md); analysis: [td3/analysis.md](td3/analysis.md); slides: [td3/slides/td3-slides.pdf](td3/slides/td3-slides.pdf), oral deck (one slide per TD) [td3/slides/td3-slides-oral.pdf](td3/slides/td3-slides-oral.pdf); modified case: [td3/modified-case.md](td3/modified-case.md); sources of slide 3: [td3/slide3-sources.md](td3/slide3-sources.md); reviews: [A](td3/review-A.md), [B](td3/review-B.md), [C](td3/review-C.md) |
 
 The kit scripts, the database and the TD 1 result files stay at the repository root: the scripts look for them there. Each `tdN/` folder holds the README that indexes that session.
+
+### Environment and replay
+
+- Database: `data/boutique.sqlite`, SHA-256 `0077e235adc2ca647b484e3083c98a6d7cae3ef3655ce366a299caf13398fec2` (from [data/manifest.json](data/manifest.json)), never modified; `python verify-data.py` checks it and the three CSV files (last object `"ok": true`).
+- Python 3 (3.13 on the machine of the last check), standard library only; `python-pptx` only to rebuild the slides. API keys stay in environment variables of each member's machine ([guide-environnement-etudiant-en](guide-environnement-etudiant-en.md)), never in the repository; `.gitignore` is kept at the root.
+- Models and call parameters are read from [modeles-autorises.json](modeles-autorises.json). The prompt, unchanged from the kit, is in [prompts-en.md](prompts-en.md).
+- Only TD 1 made model calls (21 October 2026, 114 trace lines). TD 2 and TD 3 replay the stored traces; the TD 3 day model is a replay supplied with the data of the day.
+
+Every command below runs from the root of a fresh clone, offline:
+
+```
+python verify-data.py                                         # database and CSV hashes
+python td1/check_prompts.py                                   # every trace line was made with the prompt of prompts-en.md
+python skeleton-multi-llm-en.py --rates --state traces-td1.jsonl   # TD 1: accuracy per model
+python atelier-vote.py                                        # TD 2: the vote on the synthetic examples
+python tableau-vote.py                                        # TD 2: the twenty decisions, 2-of-3 and 3-of-5
+python td2/wrong_consensus.py                                 # TD 2: the wrong consensus of C09 and its check
+python atelier-routage.py                                     # TD 2: the routing rule on the scenarios
+python td3/configuration-calc.py                              # TD 3: the configuration table
+python td3/outcomes.py                                        # TD 3: outcomes and total cost per question
+python td3/analysis-calc.py                                   # TD 3: tipping point and intervals
+python td3/modified-case-calc.py                              # TD 3: the modified case of the day
+```
+
+Open blocks: none at the hand-in. The limits of each session (twenty questions, real spend N/A on the Groq lines, the day model replayed) are written in each report.
 
 ## Before the first session
 
